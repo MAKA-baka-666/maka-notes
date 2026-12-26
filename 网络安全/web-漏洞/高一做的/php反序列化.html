@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>Php反序列化 · MAKA</title><meta charset="utf-8"/><link rel="preload" href="../../../index-3c8482d9.css" as="style"/><link rel="preload" href="../../../prescript-5f9730b1.js" as="script"/><link rel="preload" href="../../../static/icons-405a33f1.svg" as="image" type="image/svg+xml" data-icon-sprite/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="MAKA 的笔记"/><meta property="og:title" content="Php反序列化 · MAKA"/><meta property="og:type" content="article"/><meta property="article:modified_time" content="2026-12-26T09:55:37.047Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Php反序列化 · MAKA"/><meta name="twitter:description" content="Php反序列化 前置课程 一、什么是类（Class） 类的本质：对象的蓝图/模板 作用：封装数据和功能 类比：类就像”汽车设计图”，对象就像”具体的汽车” 二、什么是对象（Object） 对象的本质：类的实例（具体存在） 创建对象：使用 new 关键字 比喻：类=饼干模具，对象=一个个饼干 三、属性（Properties） 类中的变量 描述对象的特征 三种访问权限： public：公开，哪里都能访问 protected：受保护，类和子类能访问 private：私有，只有类内部能访问 四、方法（Methods） 类中的函数 描述对象的行为 同样有 public/private/protected..."/><meta property="og:description" content="Php反序列化 前置课程 一、什么是类（Class） 类的本质：对象的蓝图/模板 作用：封装数据和功能 类比：类就像”汽车设计图”，对象就像”具体的汽车” 二、什么是对象（Object） 对象的本质：类的实例（具体存在） 创建对象：使用 new 关键字 比喻：类=饼干模具，对象=一个个饼干 三、属性（Properties） 类中的变量 描述对象的特征 三种访问权限： public：公开，哪里都能访问 protected：受保护，类和子类能访问 private：私有，只有类内部能访问 四、方法（Methods） 类中的函数 描述对象的行为 同样有 public/private/protected..."/><meta property="og:image:alt" content="Php反序列化 前置课程 一、什么是类（Class） 类的本质：对象的蓝图/模板 作用：封装数据和功能 类比：类就像”汽车设计图”，对象就像”具体的汽车” 二、什么是对象（Object） 对象的本质：类的实例（具体存在） 创建对象：使用 new 关键字 比喻：类=饼干模具，对象=一个个饼干 三、属性（Properties） 类中的变量 描述对象的特征 三种访问权限： public：公开，哪里都能访问 protected：受保护，类和子类能访问 private：私有，只有类内部能访问 四、方法（Methods） 类中的函数 描述对象的行为 同样有 public/private/protected..."/><meta property="og:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:url" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta name="twitter:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="maka-baka-666.github.io/maka-notes"/><meta property="og:url" content="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/web-%E6%BC%8F%E6%B4%9E/%E9%AB%98%E4%B8%80%E5%81%9A%E7%9A%84/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"/><meta property="twitter:url" content="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/web-%E6%BC%8F%E6%B4%9E/%E9%AB%98%E4%B8%80%E5%81%9A%E7%9A%84/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"/><link rel="canonical" href="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/web-%E6%BC%8F%E6%B4%9E/%E9%AB%98%E4%B8%80%E5%81%9A%E7%9A%84/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Php反序列化 前置课程 一、什么是类（Class） 类的本质：对象的蓝图/模板 作用：封装数据和功能 类比：类就像”汽车设计图”，对象就像”具体的汽车” 二、什么是对象（Object） 对象的本质：类的实例（具体存在） 创建对象：使用 new 关键字 比喻：类=饼干模具，对象=一个个饼干 三、属性（Properties） 类中的变量 描述对象的特征 三种访问权限： public：公开，哪里都能访问 protected：受保护，类和子类能访问 private：私有，只有类内部能访问 四、方法（Methods） 类中的函数 描述对象的行为 同样有 public/private/protected..."/><meta name="generator" content="Quartz"/><link href="../../../index-3c8482d9.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-110a2025.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-d890f4bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-e231eb6c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-615be283.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-59e3b7a2.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../static/", location.href).href</script></head><body data-slug="网络安全/web-漏洞/高一做的/php反序列化" data-basepath="/maka-notes"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../..">MAKA 的笔记</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg data-icon="darkmode-day" xmlns="http://www.w3.org/2000/svg" class="dayIcon" viewBox="0 0 35 35" aria-label="暗色模式"><title>暗色模式</title><use href="../../../static/icons-405a33f1.svg#darkmode-day"></use></svg><svg data-icon="darkmode-night" xmlns="http://www.w3.org/2000/svg" class="nightIcon" viewBox="0 0 100 100" aria-label="亮色模式"><title>亮色模式</title><use href="../../../static/icons-405a33f1.svg#darkmode-night"></use></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg data-icon="reader-mode" xmlns="http://www.w3.org/2000/svg" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><use href="../../../static/icons-405a33f1.svg#reader-mode"></use></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-86" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-86" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../网络安全/">网络安全</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../网络安全/web-漏洞/">Web 漏洞</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../网络安全/web-漏洞/高一做的/">高一做的</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Php反序列化</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">Php反序列化</h1></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><div class="el-h1"><h1 id="php反序列化" data-heading="Php反序列化"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Php反序列化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#php反序列化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1></div>
+<div class="el-h3"><h3 id="前置课程" data-heading="前置课程"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>前置课程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#前置课程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>一、什么是类（Class）</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>类的本质</strong>：对象的蓝图/模板</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>作用</strong>：封装数据和功能</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>类比</strong>：类就像”汽车设计图”，对象就像”具体的汽车”</p>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>二、什么是对象（Object）</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>对象的本质</strong>：类的实例（具体存在）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>创建对象</strong>：使用 new 关键字</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>比喻</strong>：类=饼干模具，对象=一个个饼干</p>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>三、属性（Properties）</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>类中的变量</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>描述对象的特征</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p>三种访问权限：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>public：公开，哪里都能访问</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>protected：受保护，类和子类能访问</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>private：私有，只有类内部能访问</p>
+</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>四、方法（Methods）</strong></p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>类中的函数</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>描述对象的行为</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>同样有 public/private/protected 访问权限</p>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>七、核心概念总结表</strong></p></div>
+<div class="el-table"><div class="table-container"><table><thead><tr><th>概念</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><strong>类</strong></td><td>对象的模板</td><td>class Car { … }</td></tr><tr><td><strong>对象</strong></td><td>类的实例</td><td>$myCar = new Car();</td></tr><tr><td><strong>属性</strong></td><td>对象的特征（变量）</td><td>public $color;</td></tr><tr><td><strong>方法</strong></td><td>对象的行为（函数）</td><td>public function run() { … }</td></tr><tr><td><strong>构造方法</strong></td><td>初始化对象</td><td>__construct()</td></tr><tr><td><strong>$this</strong></td><td>当前对象自身</td><td>$this->name</td></tr><tr><td><strong>new</strong></td><td>创建对象</td><td>new 类名()</td></tr><tr><td><strong>-></strong></td><td>访问对象成员</td><td>$obj->method()</td></tr></tbody></table></div></div>
+<div class="el-h4"><h4 id="php序列化" data-heading="Php序列化"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Php序列化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#php序列化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>一、序列化基本概念</strong></p></div>
+<div class="el-p"><p><strong>序列化（serialize）</strong>：将PHP值转换为可存储/传输的字符串表示<br/>
+<strong>反序列化（unserialize）</strong>：将序列化字符串转换回PHP值</p></div>
+<div class="el-p"><p><strong>二、基本语法</strong></p></div>
+<div class="el-p"><p><strong>1. 序列化</strong></p></div>
+<div class="el-p"><p>php</p></div>
+<div class="el-p"><p>$data = [“name” => “张三”, “age” => 25];</p></div>
+<div class="el-p"><p>$serialized = serialize($data);</p></div>
+<div class="el-p"><p>// 输出：a:2:{s:4:“name”;s:6:“张三”;s:3:“age”;i:25;}</p></div>
+<div class="el-p"><p><strong>2. 反序列化</strong></p></div>
+<div class="el-p"><p>php</p></div>
+<div class="el-p"><p>$str = ‘a:2:{s:4:“name”;s:6:“张三”;s:3:“age”;i:25;}’;</p></div>
+<div class="el-p"><p>$data = unserialize($str);</p></div>
+<div class="el-p"><p>print_r($data);</p></div>
+<div class="el-p"><p><strong>三、数据类型表示</strong></p></div>
+<div class="el-table"><div class="table-container"><table><thead><tr><th>类型</th><th>标识符</th><th>示例</th></tr></thead><tbody><tr><td>字符串</td><td>s</td><td>s:5:“Hello”</td></tr><tr><td>整数</td><td>i</td><td>i:42</td></tr><tr><td>浮点数</td><td>d</td><td>d:3.14</td></tr><tr><td>布尔值</td><td>b</td><td>b:1 (true), b:0 (false)</td></tr><tr><td>空值</td><td>N</td><td>N</td></tr><tr><td>数组</td><td>a</td><td>a:2:{…}</td></tr><tr><td>对象</td><td>O</td><td>O:8:“stdClass”:2:{…}</td></tr></tbody></table></div></div>
+<div class="el-p"><p><strong>O</strong>objiect<strong>:4类名长度:”test”类名:1变量数量:{s:3变量名字长度:”pub”变量名字;s:6值得长:”benben”变量值;}</strong></p></div>
+<div class="el-p"><p><strong>四．不同属性</strong></p></div>
+<div class="el-p"><p><strong>当是private私有属性序列化时，在变量前加%00类名%00</strong></p></div>
+<div class="el-p"><p><strong>例如:0:4:”test”:1:{s:9:”testpub”;s:6:”benben”;}</strong></p></div>
+<div class="el-p"><p><strong>s:9:”testpub”这里其实是这样的s:9:”0test0pub”</strong></p></div>
+<div class="el-p"><p><strong>protected受保护的属性序列化时，在变量前加上%00*%00</strong></p></div>
+<div class="el-p"><p><strong>例如例如:0:4:”test”:1:{s:6:”*pub”;s:6:”benben”;}</strong></p></div>
+<div class="el-p"><p><strong>s:6:”*pub”其实是{s:6:”0*0pub”</strong></p></div>
+<div class="el-h4"><h4 id="pop链前置" data-heading="Pop链前置"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pop链前置<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#pop链前置" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p><strong>例题做法</strong></p></div>
+<div class="el-p"><p><strong>先读懂代码，找到能注入漏洞的并且能控制输入地方，后删除不必要的成员方法，调整参数，使用echo<br/>
+serialize()自动输出poc</strong></p></div>
+<div class="el-h3"><h3 id="php反序列化-1" data-heading="php反序列化"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>php反序列化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#php反序列化-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-h5"><h5 id="特性" data-heading="特性"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>特性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#特性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-p"><p>1.反序列化之后的内容为一个对象</p></div>
+<div class="el-p"><p>2.发序列化生成的对象里的值，由反序列化里的值提供；与原有类预定义的值无关</p></div>
+<div class="el-p"><p>3.反序列化不触发类的方法；需要调整方法后才能使用</p></div>
+<div class="el-h5"><h5 id="魔术方法" data-heading="魔术方法"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>魔术方法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#魔术方法" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-p"><p>介绍</p></div>
+<div class="el-p"><p>一个预定好的，在特定情况下自动触发的行为方法</p></div>
+<div class="el-p"><p>触发前提</p></div>
+<div class="el-p"><p>魔术方法所在类（或对象）被调用</p></div>
+<div class="el-p"><p>作用</p></div>
+<div class="el-p"><p>反序列漏洞的成因：发序列化的过程中，unserialize的值(字符串可控)；通过更改这个值，得到所需的代码，通过调用方法，触发代码执行,魔术方法在特定条件下自动调用相关方法，总到导致触发代码.</p></div>
+<div class="el-p"><p>相关机制</p></div>
+<div class="el-p"><p>触发机制 功能 参数 返回值</p></div>
+<div class="el-h6"><h6 id="具体方法" data-heading="具体方法"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>具体方法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#具体方法" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>####### __construct()</p></div>
+<div class="el-p"><p>触发机制：实例化对象时触发构造函数</p></div>
+<div class="el-p"><p>__construct()<strong> 只在 </strong>new<strong> 创建对象时调用</strong></p></div>
+<div class="el-p"><p>参数：可有可无，可以赋值</p></div>
+<div class="el-p"><p>####### __destruct()</p></div>
+<div class="el-p"><p>触发机制：析构函数，在对象结束后，代码运行完全销毁，触发析构函数</p></div>
+<div class="el-p"><p><strong>脚本执行结束</strong>时</p></div>
+<div class="el-p"><p><strong>对象没有引用</strong>时（垃圾回收）</p></div>
+<div class="el-p"><p><strong>显式销毁</strong>对象时（unset() 或 $obj = null）</p></div>
+<div class="el-p"><p>&lt;img src=“media/image6.png” style=“width:6.9055in;height:3.30263in” /></p></div>
+<div class="el-p"><p>&lt;img src=“media/image7.png”<br/>
+style=“width:6.91365in;height:3.10526in” /></p></div>
+<div class="el-h3"><h3 id="php链构造" data-heading="Php链构造"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Php链构造<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#php链构造" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p><strong>Pop链</strong></p></div>
+<div class="el-p"><p>在反序列化中，我们能控制的数据就是对象中的属性值（成员变量），所以在php反序列化中有一种漏洞利用方法叫“面向属性编程”，即pop</p></div>
+<div class="el-p"><p>Pop链就是在里面进行多次跳转获取敏感数据的</p></div>
+<div class="el-p"><p><strong>Poc编写</strong></p></div>
+<div class="el-p"><p>Poc中文译作概念验证。在安全界可以理解成漏洞验证程序。Poc是一段不完整的程序，仅仅是为了证明提出者的观点的一段代码</p></div>
+<div class="el-p"><p>编写一段不完整的程序，获取所需要的序列化字符</p></div>
+<div class="el-p"><p><strong>实例</strong></p></div>
+<div class="el-p"><p>先进行代码审计，理解代码，后粘贴进本地文件中进行调整，从有漏洞的地方反推，做好笔记，直到可以控制字符串的地方，后再正推一遍，确定顺序，运用成员属性=方法和给变量赋值这种特性，一步步到有漏洞的地方，最后用将最开始的对象用<strong>echo<br/>
+serialize()自动输出poc</strong></p></div>
+<div class="el-h3"><h3 id data-heading="\"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>\</h3></div>
+<div class="el-p"><p>Php字符串逃逸</p></div>
+<div class="el-p"><p><strong>一、概念介绍</strong></p></div>
+<div class="el-p"><p><strong>字符串逃逸</strong>是PHP反序列化中的一个漏洞类型，主要发生在对序列化字符串进行处理（如替换、过滤）后，由于字符数量变化导致序列化结构被破坏，从而可以注入恶意对象。</p></div>
+<div class="el-p"><p><strong>二、基本原理</strong></p></div>
+<div class="el-p"><p>当序列化字符串经过某些处理函数（如str_replace()、preg_replace()）后：</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>字符数量发生变化</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>原本的序列化长度标识与实际长度不匹配</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>导致后续内容被解析为新的序列化数据</p>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>三 特性</strong></p></div>
+<div class="el-p"><p>反序列化以;}结束，后续的字符串不影响正常的序列化</p></div>
+<div class="el-p"><p>在序列化中，功能性字符串的判断是由前面的长度决定的</p></div>
+<div class="el-p"><p>反序列化时，若类里还有序列化里没定义的值，会自动添加类里的值到序列化</p></div>
+<div class="el-h6"><h6 id="减少逃逸" data-heading="减少逃逸"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>减少逃逸<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#减少逃逸" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>&lt;img src=“media/image8.png”<br/>
+style=“width:5.76806in;height:3.24097in” /></p></div>
+<div class="el-h6"><h6 id="增加逃逸" data-heading="增加逃逸"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>增加逃逸<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#增加逃逸" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p><strong>1.1 基本概念</strong></p></div>
+<div class="el-p"><p><strong>增加逃逸</strong>发生在过滤函数使字符串<strong>变长</strong>时，导致序列化字符串的长度标识与实际内容长度不匹配，从而改变解析边界。</p></div>
+<div class="el-p"><p><strong>演示</strong></p></div>
+<div class="el-p"><p>// 漏洞代码</p></div>
+<div class="el-p"><p>function filter($data) {</p></div>
+<div class="el-p"><p>return str_replace(“a”, “aa”, $data); // 1个a变成2个a</p></div>
+<div class="el-p"><p>}</p></div>
+<div class="el-p"><p>// 目标：注入属性 $admin = true;</p></div>
+<div class="el-p"><p>// 步骤1：计算需要吞噬的长度</p></div>
+<div class="el-p"><p>// 要注入的内容：“;s:5:“admin”;b:1;} 长度：20</p></div>
+<div class="el-p"><p>// 每个”a”过滤后增加1个字符，需要20个”a”</p></div>
+<div class="el-p"><p>// 攻击payload：</p></div>
+<div class="el-p"><p>$payload = ‘aaaaaaaaaaaaaaaaaaaa”;s:5:“admin”;b:1;}’;</p></div>
+<div class="el-p"><p>// 过滤后：变成40个”a”，吞噬掉后面的20个字符</p></div>
+<div class="el-p"><p><em>通过过滤后字符串增多而将多出来的代码挤出去，从而进行执行代码</em></p></div>
+<div class="el-p"><p>**</p></div>
+<div class="el-h3"><h3 id="绕过" data-heading="绕过"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>绕过<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#绕过" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>介绍</p></div>
+<div class="el-p"><p>通过各种方法和特性进行绕过，但课程讲的是添头</p></div>
+<div class="el-h4"><h4 id="weakup绕过" data-heading="Weakup绕过"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Weakup绕过<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#weakup绕过" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4></div>
+<div class="el-p"><p>介绍</p></div>
+<div class="el-p"><p>这个绕过只在php5版本&lt;5.6.25 php7&lt;7.0.10</p></div>
+<div class="el-p"><p>漏洞产生原因</p></div>
+<div class="el-p"><p>如果存在weakup方法，调用 unserilize()<br/>
+方法前则先__weakup方法，但是序列化字符串中表示对象属性个数的值大于真是属性个数时，会跳过__weakup的执行</p></div>
+<div class="el-p"><p><strong>漏洞未复现成功，黑屏</strong></p></div>
+<div class="el-h6"><h6 id="引用绕过" data-heading="引用绕过"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>引用绕过</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#引用绕过" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p><strong>介绍</strong></p></div>
+<div class="el-p"><p>我觉得这玩意算特性，将对象里的一直等于另外一个属性</p></div>
+<div class="el-p"><p>用法</p></div>
+<div class="el-p"><p>$a=new just4fun();</p></div>
+<div class="el-p"><p>$a->enter=&amp;$a->secret;</p></div>
+<div class="el-p"><p>echo serialize($a);</p></div>
+<div class="el-h3"><h3 id="session反序列化漏洞" data-heading="session反序列化漏洞"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>session反序列化漏洞<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#session反序列化漏洞" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3></div>
+<div class="el-p"><p>漏洞产生</p></div>
+<div class="el-p"><p>&lt;img src=“media/image9.png”<br/>
+style=“width:5.76806in;height:1.61389in” />写入格式与读取格式不一致</p></div>
+<div class="el-p"><p>实例</p></div>
+<div class="el-p"><p>当提交页面使用的是php_serialize，读取页面使用的是php时</p></div>
+<div class="el-p"><p>再提交页面将需要的payload前面加上|即可</p></div></div></article><hr/><div class="page-footer"></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#php反序列化" data-for="php反序列化">Php反序列化</a></li><li class="depth-2"><a href="#前置课程" data-for="前置课程">前置课程</a></li><li class="depth-2"><a href="#php反序列化-1" data-for="php反序列化-1">php反序列化</a></li><li class="depth-2"><a href="#php链构造" data-for="php链构造">Php链构造</a></li><li class="depth-2"><a href="#" data-for>\</a></li><li class="depth-2"><a href="#绕过" data-for="绕过">绕过</a></li><li class="depth-2"><a href="#session反序列化漏洞" data-for="session反序列化漏洞">session反序列化漏洞</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>反向链接</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../../网络安全/web-漏洞/web漏洞总结与排查场景" class="internal">Web漏洞总结与排查场景</a></li><li><a href="../../../网络安全/渗透测试流程" class="internal">渗透测试流程</a></li><li><a href="../../../网络安全/网络安全简介" class="internal">网络安全简介</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.6.0</a> © 2026</p><ul><li><a href="https://github.com/MAKA-baka-666/maka-notes">GitHub</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-99a5ae88.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-36164d6f.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-292d7cba.js" type="module" data-persist="true"></script><script src="../../../static/resource-after-03c60ed7.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-9ade743e.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>rabbit(消息队列) · MAKA</title><meta charset="utf-8"/><link rel="preload" href="../../index-3c8482d9.css" as="style"/><link rel="preload" href="../../prescript-5f9730b1.js" as="script"/><link rel="preload" href="../../static/icons-405a33f1.svg" as="image" type="image/svg+xml" data-icon-sprite/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="MAKA 的笔记"/><meta property="og:title" content="rabbit(消息队列) · MAKA"/><meta property="og:type" content="article"/><meta property="article:modified_time" content="2026-12-26T09:55:36.788Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="rabbit(消息队列) · MAKA"/><meta name="twitter:description" content="核心概念 生产者 (Producer)：消息的发送方。 消费者 (Consumer)：消息的接收方。 队列 (Queue)：存储消息的“容器”。 交换机 (Exchange)：消息的“路由器”，负责接收生产者消息并路由到队列。 绑定 (Binding)：连接交换机和队列的“规则”。 路由键 (Routing Key)：消息的一个“标签”，交换机根据它和绑定规则决定消息去向。 交换机类型 Direct Exchange (直连)：精确匹配。消息的 Routing Key 必须与绑定的 Binding Key 完全一致才能路由。适用于一对一的场景，如“支付成功”消息只发给“物流系统”。 Topic..."/><meta property="og:description" content="核心概念 生产者 (Producer)：消息的发送方。 消费者 (Consumer)：消息的接收方。 队列 (Queue)：存储消息的“容器”。 交换机 (Exchange)：消息的“路由器”，负责接收生产者消息并路由到队列。 绑定 (Binding)：连接交换机和队列的“规则”。 路由键 (Routing Key)：消息的一个“标签”，交换机根据它和绑定规则决定消息去向。 交换机类型 Direct Exchange (直连)：精确匹配。消息的 Routing Key 必须与绑定的 Binding Key 完全一致才能路由。适用于一对一的场景，如“支付成功”消息只发给“物流系统”。 Topic..."/><meta property="og:image:alt" content="核心概念 生产者 (Producer)：消息的发送方。 消费者 (Consumer)：消息的接收方。 队列 (Queue)：存储消息的“容器”。 交换机 (Exchange)：消息的“路由器”，负责接收生产者消息并路由到队列。 绑定 (Binding)：连接交换机和队列的“规则”。 路由键 (Routing Key)：消息的一个“标签”，交换机根据它和绑定规则决定消息去向。 交换机类型 Direct Exchange (直连)：精确匹配。消息的 Routing Key 必须与绑定的 Binding Key 完全一致才能路由。适用于一对一的场景，如“支付成功”消息只发给“物流系统”。 Topic..."/><meta property="og:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:url" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta name="twitter:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="maka-baka-666.github.io/maka-notes"/><meta property="og:url" content="https://maka-baka-666.github.io/maka-notes/java/java%E4%BD%BF%E7%94%A8%E4%B8%AD%E9%97%B4%E4%BB%B6/rabbit(%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97)"/><meta property="twitter:url" content="https://maka-baka-666.github.io/maka-notes/java/java%E4%BD%BF%E7%94%A8%E4%B8%AD%E9%97%B4%E4%BB%B6/rabbit(%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97)"/><link rel="canonical" href="https://maka-baka-666.github.io/maka-notes/java/java%E4%BD%BF%E7%94%A8%E4%B8%AD%E9%97%B4%E4%BB%B6/rabbit(%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97)"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="核心概念 生产者 (Producer)：消息的发送方。 消费者 (Consumer)：消息的接收方。 队列 (Queue)：存储消息的“容器”。 交换机 (Exchange)：消息的“路由器”，负责接收生产者消息并路由到队列。 绑定 (Binding)：连接交换机和队列的“规则”。 路由键 (Routing Key)：消息的一个“标签”，交换机根据它和绑定规则决定消息去向。 交换机类型 Direct Exchange (直连)：精确匹配。消息的 Routing Key 必须与绑定的 Binding Key 完全一致才能路由。适用于一对一的场景，如“支付成功”消息只发给“物流系统”。 Topic..."/><meta name="generator" content="Quartz"/><link href="../../index-3c8482d9.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-110a2025.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d890f4bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-e231eb6c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-615be283.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-59e3b7a2.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script></head><body data-slug="java/java使用中间件/rabbit(消息队列)" data-basepath="/maka-notes"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">MAKA 的笔记</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg data-icon="darkmode-day" xmlns="http://www.w3.org/2000/svg" class="dayIcon" viewBox="0 0 35 35" aria-label="暗色模式"><title>暗色模式</title><use href="../../static/icons-405a33f1.svg#darkmode-day"></use></svg><svg data-icon="darkmode-night" xmlns="http://www.w3.org/2000/svg" class="nightIcon" viewBox="0 0 100 100" aria-label="亮色模式"><title>亮色模式</title><use href="../../static/icons-405a33f1.svg#darkmode-night"></use></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg data-icon="reader-mode" xmlns="http://www.w3.org/2000/svg" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><use href="../../static/icons-405a33f1.svg#reader-mode"></use></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-0" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-0" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../java/">JAVA</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../java/java使用中间件/">JAVA使用中间件</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>rabbit(消息队列)</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">rabbit(消息队列)</h1></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><div class="el-h5"><h5 id="核心概念" data-heading="核心概念"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>核心概念<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#核心概念" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-ol"><ol>
+<li>
+<p><strong>生产者 (Producer)</strong>：消息的发送方。</p>
+</li>
+<li>
+<p><strong>消费者 (Consumer)</strong>：消息的接收方。</p>
+</li>
+<li>
+<p><strong>队列 (Queue)</strong>：存储消息的“容器”。</p>
+</li>
+<li>
+<p><strong>交换机 (Exchange)</strong>：消息的“路由器”，负责接收生产者消息并路由到队列。</p>
+</li>
+<li>
+<p><strong>绑定 (Binding)</strong>：连接交换机和队列的“规则”。</p>
+</li>
+<li>
+<p><strong>路由键 (Routing Key)</strong>：消息的一个“标签”，交换机根据它和绑定规则决定消息去向。</p>
+</li>
+</ol></div>
+<div class="el-h5"><h5 id="交换机类型" data-heading="交换机类型"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>交换机类型<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#交换机类型" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>Direct Exchange (直连)</strong>：<strong>精确匹配</strong>。消息的 Routing Key 必须与绑定的 Binding Key 完全一致才能路由。适用于<strong>一对一</strong>的场景，如“支付成功”消息只发给“物流系统”。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>Topic Exchange (主题)</strong>：<strong>模糊匹配</strong>。支持 *（匹配一个词）和 <a href="../../tags/（匹配零个或多个词）通配符。适用于" class="tag-link tag internal internal-link alias" data-slug="tags/（匹配零个或多个词）通配符。适用于">（匹配零个或多个词）通配符。适用于</a><strong>一对多</strong>的场景，如“订单.创建”消息发给多个相关系统。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>Fanout Exchange (扇出)</strong>：<strong>广播</strong>。无视 Routing Key，将消息发给所有绑定的队列。适用于<strong>广播</strong>场景，如系统全局通知。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>Headers Exchange (头交换机)</strong>：<strong>基于消息头匹配</strong>。根据消息的 Headers 属性（键值对）进行路由。适用于复杂路由，性能开销较大。</p>
+</li>
+</ul></div>
+<div class="el-h5"><h5 id="典型使用场景" data-heading="典型使用场景"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>典型使用场景<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#典型使用场景" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>异步任务处理</strong>：将耗时操作（如发送邮件、生成报表）放入队列异步执行。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>应用解耦</strong>：微服务间通过消息通信，降低直接依赖。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>流量削峰</strong>：在秒杀、抢购等场景中作为缓冲区。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>跨系统数据同步</strong>：多个系统间通过广播模式实时同步数据。</p>
+</li>
+</ul></div>
+<div class="el-h5"><h5 id="基础使用" data-heading="基础使用"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>基础使用<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#基础使用" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-p"><p><strong>🚀 Spring Boot 集成</strong></p></div>
+<div class="el-p"><p>在 Spring Boot 中使用 RabbitMQ 非常方便，Spring 官方提供了 Spring AMQP 项目。</p></div>
+<div class="el-h6"><h6 id="添加依赖" data-heading="添加依赖"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>添加依赖<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#添加依赖" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>xml</p></div>
+<div class="el-p"><p>&amp;lt;dependency></p></div>
+<div class="el-p"><p>&amp;lt;groupId>org.springframework.boot&amp;lt;/groupId></p></div>
+<div class="el-p"><p>&amp;lt;artifactId>spring-boot-starter-amqp&amp;lt;/artifactId></p></div>
+<div class="el-p"><p>&amp;lt;/dependency></p></div>
+<div class="el-h6"><h6 id="配置连接" data-heading="配置连接"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>配置连接<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#配置连接" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>yaml</p></div>
+<div class="el-p"><p>spring:</p></div>
+<div class="el-p"><p>rabbitmq:</p></div>
+<div class="el-p"><p>host: localhost</p></div>
+<div class="el-p"><p>port: 5672</p></div>
+<div class="el-p"><p>username: guest</p></div>
+<div class="el-p"><p>password: guest</p></div>
+<div class="el-h6"><h6 id="注解配置类" data-heading="注解配置类"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>注解配置类<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#注解配置类" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-h6"><h6 id="发送消息注入rabbittemplate即可发送" data-heading="发送消息：注入 RabbitTemplate 即可发送。"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="发送消息注入-rabbittemplate-即可发送" class="heading-alias"></span>发送消息：注入 RabbitTemplate 即可发送。<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#发送消息注入rabbittemplate即可发送" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>java</p></div>
+<div class="el-p"><p>@Autowired</p></div>
+<div class="el-p"><p>private RabbitTemplate rabbitTemplate;</p></div>
+<div class="el-p"><p>public void sendMessage(String message) {</p></div>
+<div class="el-p"><p>rabbitTemplate.convertAndSend(“exchange.name”, “routing.key”, message);</p></div>
+<div class="el-p"><p>}</p></div>
+<div class="el-h6"><h6 id="接收消息使用rabbitlistener注解监听队列" data-heading="接收消息：使用 @RabbitListener 注解监听队列。"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><span id="接收消息使用-rabbitlistener-注解监听队列" class="heading-alias"></span>接收消息：使用 @RabbitListener 注解监听队列。<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#接收消息使用rabbitlistener注解监听队列" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>java</p></div>
+<div class="el-p"><p>@RabbitListener(queues = “queue.name”)</p></div>
+<div class="el-p"><p>public void receiveMessage(String message) {</p></div>
+<div class="el-p"><p>System.out.println(“收到消息: ” + message);</p></div>
+<div class="el-p"><p>}</p></div>
+<div class="el-h5"><h5 id="解决的三大核心问题" data-heading="解决的三大核心问题"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>解决的三大核心问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#解决的三大核心问题" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-table"><div class="table-container"><table><thead><tr><th><strong>服务解耦</strong></th><th>订单系统只需发消息，无需关心库存、支付等下游系统，下游系统变更不影响上游。</th></tr></thead><tbody><tr><td><strong>异步通信</strong></td><td>用户注册后，发邮件、送积分等操作异步处理，主流程快速返回，提升用户体验。</td></tr><tr><td><strong>流量削峰</strong></td><td>秒杀时海量请求先进入队列，后端服务按自身能力慢慢消费，避免被瞬时流量冲垮。</td></tr></tbody></table></div></div>
+<div class="el-h5"><h5 id="生产环境四大方案" data-heading="生产环境四大方案"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>生产环境四大方案<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#生产环境四大方案" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5></div>
+<div class="el-h6"><h6 id="生产者确认" data-heading="生产者确认"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>生产者确认<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#生产者确认" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>####### yaml配置</p></div>
+<div class="el-p"><p>*# ---- 生产者确认配置 ----*<br/>
+publisher-confirm-type: correlated//这个是确实消息是否到达消息队列<br/>
+publisher-returns: true//这个是看消息是否从交换机到达指定的队列</p></div>
+<div class="el-p"><p>####### 完整代码</p></div>
+<div class="el-p"><p>//生产者的确认机制(写在消息队列配置类)<br/>
+@Bean<br/>
+public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory){<br/>
+RabbitTemplate template = new RabbitTemplate(connectionFactory);<br/>
+//配置jackson<br/>
+template.setMessageConverter(messageConverter());<br/>
+template.setConfirmCallback((correlationData, ack, cause) -> {<br/>
+String msgId=correlationData !=null ? correlationData.getId():“unknown”;<br/>
+if(ack){<br/>
+<em>log</em>.info(“生产者确认成功，消息id为{}“,msgId);<br/>
+}else{<br/>
+<em>log</em>.error(“生产者确认失败（未能到达交换机），消息id:{},原因:{}“,msgId,cause);<br/>
+}<br/>
+});<br/>
+//到达交换机找不到队列的兜底<br/>
+template.setReturnsCallback(returned -> {<br/>
+String msgId = returned.getMessage().getMessageProperties().getCorrelationId();<br/>
+<em>log</em>.error(” 路由失败，交换机: {}, 路由键: {}, 消息ID: {}“,<br/>
+returned.getExchange(), returned.getRoutingKey(), msgId);<br/>
+});<br/>
+return template;<br/>
+}</p></div>
+<div class="el-h6"><h6 id="消费者确认" data-heading="消费者确认"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>消费者确认<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#消费者确认" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>####### yaml配置（消费者自动确认机制与重试机制）</p></div>
+<div class="el-p"><p>listener:<br/>
+simple:<br/>
+acknowledge-mode: auto<br/>
+retry:<br/>
+enabled: true<br/>
+max-attempts: 3<br/>
+initial-interval: 2000ms<br/>
+multiplier: 2 <em># 延迟倍数：2s → 4s*<br/>
+max-interval: 10000ms </em># 最大延迟 10 秒*<br/>
+default-requeue-rejected: false <em># 重试耗尽后不重新入队</em></p></div>
+<div class="el-p"><p>####### 实现代码</p></div>
+<div class="el-p"><p>//消费者确认机制<br/>
+@Component(“globalErrorHandler”)<br/>
+@Slf4j<br/>
+public class GlobalErrorHandler implements RabbitListenerErrorHandler {<br/>
+<br/>
+//📦 原始包裹（amqpMessage）<br/>
+//🚚 当前快递员通讯器（channel）<br/>
+//📋 电子面单详情（Spring Message）<br/>
+//❌ 派送失败的原因报告（exception）<br/>
+@Override<br/>
+public Object handleError(Message amqpMessage,<br/>
+Channel channel,<br/>
+org.springframework.messaging.Message&lt;?> message,<br/>
+ListenerExecutionFailedException exception) throws Exception {<br/>
+<br/>
+Throwable rootCause = exception.getCause();<br/>
+String errorMsg = rootCause != null ? rootCause.getMessage() : exception.getMessage();<br/>
+<em>log</em>.error(“消息处理最终失败（重试已耗尽），异常: {}”, errorMsg);<br/>
+<br/>
+// 此时已是重试耗尽后的最后一跳，直接拒绝进死信<br/>
+throw new AmqpRejectAndDontRequeueException(“重试耗尽，消息进入死信”,<br/>
+rootCause != null ? rootCause : exception);<br/>
+}<br/>
+}</p></div>
+<div class="el-h6"><h6 id="持久化" data-heading="持久化"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>持久化<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#持久化" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>####### 📦 第一层：交换机/队列持久化（结构持久化）</p></div>
+<div class="el-p"><p>这对应你代码里的 QueueBuilder.durable(QUEUE)。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>作用</strong>：当 RabbitMQ 服务<strong>重启</strong>时，交换机和队列的定义（名字、绑定关系）不会丢失。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>后果</strong>：如果你不设置 durable，RabbitMQ 重启后，你的 demo.queue 就没了。即使生产者发消息成功，也会因为找不到队列而触发你的 ReturnsCallback（路由失败）。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>你的代码状态</strong>：✅ <strong>已配置</strong>。你的 demoQueue() 用了 durable，DirectExchange 在 Spring Boot 中默认也是 durable=true，这一层你是安全的。</p>
+</li>
+</ul></div>
+<div class="el-p"><p>####### 📨 第二层：消息持久化（数据持久化）—— 你这里缺失了</p></div>
+<div class="el-p"><p>这是最关键的一层。光队列持久化没用，如果消息本身不持久化，RabbitMQ 重启时，队列还在，但里面的消息会<strong>全部消失</strong>。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>你的代码现状</strong>：你在配置类里只定义了队列，但在发送消息时，<strong>并没有</strong>设置消息的 DeliveryMode。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>如何修正</strong>：在发送消息时，必须把消息标记为 PERSISTENT（持久化）。</p>
+</li>
+</ul></div>
+<div class="el-p"><p><strong>修正后的发送端代码</strong>：</p></div>
+<div class="el-p"><p>java</p></div>
+<div class="el-p"><p>// 使用 MessageBuilder 构建消息</p></div>
+<div class="el-p"><p>MessageProperties props = new MessageProperties();</p></div>
+<div class="el-p"><p>props.setDeliveryMode(MessageDeliveryMode.PERSISTENT); // 这一行是关键！告诉磁盘要存下来</p></div>
+<div class="el-p"><p>Message msg = MessageBuilder.withBody(“hello”.getBytes(StandardCharsets.UTF_8))</p></div>
+<div class="el-p"><p>.andProperties(props)</p></div>
+<div class="el-p"><p>.build();</p></div>
+<div class="el-p"><p>rabbitTemplate.send(EXCHANGE, ROUTING_KEY, msg);</p></div>
+<div class="el-p"><p>如果你用的是 convertAndSend 传对象，可以通过重载方法传入 MessagePostProcessor 来设置持久化属性。</p></div>
+<div class="el-h6"><h6 id="幂等性" data-heading="幂等性"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>幂等性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#幂等性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6></div>
+<div class="el-p"><p>简单来说，RabbitMQ 为了保证消息不丢，采用了 <strong>“至少一次（At least once）”</strong> 的投递策略。这带来的副作用是：<strong>网络抖动、消费者超时或 Broker 重试，都可能导致同一条消息被重复投递</strong>。如果不做幂等，重复消费就会带来重复扣款、重复发券等严重资损问题。</p></div>
+<div class="el-p"><p><strong>幂等性</strong>：无论一条消息被处理多少次，产生的业务效果都应与处理一次完全相同。</p></div>
+<div class="el-p"><p><strong>方案二：Redis 分布式锁（高性能，适合高并发）</strong></p></div>
+<div class="el-p"><p>利用 Redis 的原子性操作 SETNX（或 setIfAbsent）来过滤重复消息。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>做法</strong>：以消息唯一 ID 作为 Key，存入 Redis 并设置过期时间（如 5 分钟，略大于业务最大重试间隔）。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>流程</strong>：</p>
+<ol>
+<li>
+<p>Boolean locked = redisTemplate.opsForValue().setIfAbsent(“msg:“+msgId, “1”, Duration.ofMinutes(5));</p>
+</li>
+<li>
+<p>如果 locked 为 false，说明已处理过，直接 ACK 忽略。</p>
+</li>
+<li>
+<p>执行业务，业务完成后手动 ACK。</p>
+</li>
+</ol>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>优点</strong>：基于内存，速度极快，对数据库无额外压力。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>注意</strong>：Redis 不是持久化强依赖，极端情况下（如 Redis 重启丢失锁）可能导致极少量重复，需结合业务容忍度。</p>
+</li>
+</ul></div></div></article><hr/><div class="page-footer"></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>反向链接</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../java/java简介" class="internal">JAVA简介</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.6.0</a> © 2026</p><ul><li><a href="https://github.com/MAKA-baka-666/maka-notes">GitHub</a></li></ul></footer></div></div></body><script src="../../static/resource-after-99a5ae88.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-36164d6f.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-292d7cba.js" type="module" data-persist="true"></script><script src="../../static/resource-after-03c60ed7.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-9ade743e.js" type="module" data-persist="true"></script></html>

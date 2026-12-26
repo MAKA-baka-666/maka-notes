@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>渗透测试流程 · MAKA</title><meta charset="utf-8"/><link rel="preload" href="../index-3c8482d9.css" as="style"/><link rel="preload" href="../prescript-5f9730b1.js" as="script"/><link rel="preload" href="../static/icons-405a33f1.svg" as="image" type="image/svg+xml" data-icon-sprite/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="MAKA 的笔记"/><meta property="og:title" content="渗透测试流程 · MAKA"/><meta property="og:type" content="article"/><meta property="article:modified_time" content="2026-12-26T09:55:37.062Z"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="渗透测试流程 · MAKA"/><meta name="twitter:description" content="渗透测试流程 阶段一：前期交互与授权 这是最关键的阶段，决定了测试的合法性和范围。 授权获取：获得目标组织的书面授权。没有授权就是违法攻击。授权范围必须清晰明确。 确定范围：明确测试的边界，例如： 哪些IP、域名、应用可以测试？ 哪些技术手段（如社会工程学、拒绝服务攻击）允许使用？ 测试时间是何时（办公时间/非办公时间）？ 确定目标与规则： 目标是什么？（发现漏洞、测试防御体系、合规性需求等） 沟通规则、应急响应流程、保密协议等。 阶段二：情报搜集 也称为“信息收集”或“踩点”。此阶段尽可能多地收集目标信息，为后续攻击寻找入口。 被动信息收集：不直接与目标交互，避免被察觉。 搜索引擎（谷歌, ..."/><meta property="og:description" content="渗透测试流程 阶段一：前期交互与授权 这是最关键的阶段，决定了测试的合法性和范围。 授权获取：获得目标组织的书面授权。没有授权就是违法攻击。授权范围必须清晰明确。 确定范围：明确测试的边界，例如： 哪些IP、域名、应用可以测试？ 哪些技术手段（如社会工程学、拒绝服务攻击）允许使用？ 测试时间是何时（办公时间/非办公时间）？ 确定目标与规则： 目标是什么？（发现漏洞、测试防御体系、合规性需求等） 沟通规则、应急响应流程、保密协议等。 阶段二：情报搜集 也称为“信息收集”或“踩点”。此阶段尽可能多地收集目标信息，为后续攻击寻找入口。 被动信息收集：不直接与目标交互，避免被察觉。 搜索引擎（谷歌, ..."/><meta property="og:image:alt" content="渗透测试流程 阶段一：前期交互与授权 这是最关键的阶段，决定了测试的合法性和范围。 授权获取：获得目标组织的书面授权。没有授权就是违法攻击。授权范围必须清晰明确。 确定范围：明确测试的边界，例如： 哪些IP、域名、应用可以测试？ 哪些技术手段（如社会工程学、拒绝服务攻击）允许使用？ 测试时间是何时（办公时间/非办公时间）？ 确定目标与规则： 目标是什么？（发现漏洞、测试防御体系、合规性需求等） 沟通规则、应急响应流程、保密协议等。 阶段二：情报搜集 也称为“信息收集”或“踩点”。此阶段尽可能多地收集目标信息，为后续攻击寻找入口。 被动信息收集：不直接与目标交互，避免被察觉。 搜索引擎（谷歌, ..."/><meta property="og:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:url" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta name="twitter:image" content="https://maka-baka-666.github.io/maka-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="maka-baka-666.github.io/maka-notes"/><meta property="og:url" content="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%B5%81%E7%A8%8B"/><meta property="twitter:url" content="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%B5%81%E7%A8%8B"/><link rel="canonical" href="https://maka-baka-666.github.io/maka-notes/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%B5%81%E7%A8%8B"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="渗透测试流程 阶段一：前期交互与授权 这是最关键的阶段，决定了测试的合法性和范围。 授权获取：获得目标组织的书面授权。没有授权就是违法攻击。授权范围必须清晰明确。 确定范围：明确测试的边界，例如： 哪些IP、域名、应用可以测试？ 哪些技术手段（如社会工程学、拒绝服务攻击）允许使用？ 测试时间是何时（办公时间/非办公时间）？ 确定目标与规则： 目标是什么？（发现漏洞、测试防御体系、合规性需求等） 沟通规则、应急响应流程、保密协议等。 阶段二：情报搜集 也称为“信息收集”或“踩点”。此阶段尽可能多地收集目标信息，为后续攻击寻找入口。 被动信息收集：不直接与目标交互，避免被察觉。 搜索引擎（谷歌, ..."/><meta name="generator" content="Quartz"/><link href="../index-3c8482d9.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-110a2025.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-d890f4bb.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-1f3a175f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-e231eb6c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-f58522a5.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-615be283.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-59e3b7a2.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-5f9730b1.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../static/", location.href).href</script></head><body data-slug="网络安全/渗透测试流程" data-basepath="/maka-notes"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="..">MAKA 的笔记</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg data-icon="darkmode-day" xmlns="http://www.w3.org/2000/svg" class="dayIcon" viewBox="0 0 35 35" aria-label="暗色模式"><title>暗色模式</title><use href="../static/icons-405a33f1.svg#darkmode-day"></use></svg><svg data-icon="darkmode-night" xmlns="http://www.w3.org/2000/svg" class="nightIcon" viewBox="0 0 100 100" aria-label="亮色模式"><title>亮色模式</title><use href="../static/icons-405a33f1.svg#darkmode-night"></use></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg data-icon="reader-mode" xmlns="http://www.w3.org/2000/svg" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><use href="../static/icons-405a33f1.svg#reader-mode"></use></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sort&quot;:[{&quot;by&quot;:&quot;folder&quot;},{&quot;by&quot;:&quot;title&quot;}],&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-137" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-137" class="explorer-content" role="group"><ul class="explorer-ul nav-files-container overflow" id="explorer-list-0"><li class="overflow-end"></li></ul></div><template class="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self tappable is-clickable"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template class="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self is-clickable mod-collapsible"><div class="folder-icon tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"><li class="tree-item-spacer" aria-hidden="true"></li></ul></div></li></template></div></aside><main class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../网络安全/">网络安全</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>渗透测试流程</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">渗透测试流程</h1></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><div class="el-h1"><h1 id="渗透测试流程" data-heading="渗透测试流程"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>渗透测试流程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#渗透测试流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1></div>
+<div class="el-h2"><h2 id="阶段一前期交互与授权" data-heading="阶段一：前期交互与授权"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段一：前期交互与授权</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段一前期交互与授权" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>这是最关键的阶段，决定了测试的合法性和范围。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>授权获取</strong>：获得目标组织的<strong>书面授权</strong>。没有授权就是违法攻击。授权范围必须清晰明确。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>确定范围</strong>：明确测试的边界，例如：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>哪些IP、域名、应用可以测试？</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>哪些技术手段（如社会工程学、拒绝服务攻击）允许使用？</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>测试时间是何时（办公时间/非办公时间）？</p>
+</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>确定目标与规则</strong>：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>目标是什么？（发现漏洞、测试防御体系、合规性需求等）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>沟通规则、应急响应流程、保密协议等。</p>
+</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段二情报搜集" data-heading="阶段二：情报搜集"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段二：情报搜集</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段二情报搜集" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>也称为“信息收集”或“踩点”。此阶段尽可能多地收集目标信息，为后续攻击寻找入口。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>被动信息收集</strong>：不直接与目标交互，避免被察觉。</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>搜索引擎（<a href="../工具/谷歌" class="internal internal-link" data-slug="工具/谷歌">谷歌</a>, Shodan, Censys）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>WHOIS查询（域名注册信息）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>社交媒体（LinkedIn, <a href="../网站推荐/github" class="internal internal-link" data-slug="网站推荐/github">GitHub</a>寻找员工、邮箱、代码泄露）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>公开文档、新闻稿</p>
+</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>主动信息收集</strong>：与目标系统直接交互。</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>网络扫描</strong>：使用 <a href="../工具/nmap" class="internal internal-link" data-slug="工具/nmap">Nmap</a>、 Masscan 扫描开放端口、服务、操作系统。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>服务识别</strong>：<a href="../工具/nmap" class="internal internal-link" data-slug="工具/nmap">Nmap</a> -sV 确定运行的服务和版本（如Apache 2.4.1, OpenSSH<br/>
+7.4）。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>目录/文件枚举</strong>：使用 Dirb, Gobuster 寻找隐藏目录或敏感文件。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>子域名枚举</strong>：使用 Amass, Subfinder 发现子域名。</p>
+</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段三威胁建模" data-heading="阶段三：威胁建模"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段三：威胁建模</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段三威胁建模" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>分析收集到的信息，制定攻击策略。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>识别关键资产</strong>：哪些系统、数据最有价值？</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>识别潜在入口点</strong>：哪些服务、应用可能最脆弱？（如暴露在外的Web应用、未打补丁的旧系统）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>分析攻击路径</strong>：攻击者可能利用哪些漏洞组合达到目标？</p>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段四漏洞分析" data-heading="阶段四：漏洞分析"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段四：漏洞分析</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段四漏洞分析" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>识别和验证在情报收集中发现的安全缺陷。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>自动化扫描</strong>：使用工具（如 Nessus, OpenVAS, Nexpose, AWVS）进行漏洞扫描。<strong>注意：</strong> 自动化扫描结果误报率高，需要人工分析。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>手动分析与验证</strong>：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>检查服务版本是否存在已知公开漏洞（查询Exploit-DB, CVE）。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>检查Web应用的常见漏洞，如</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/弱口令漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/弱口令漏洞">弱口令漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/上传文件漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/上传文件漏洞">上传文件漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/信息披露漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/信息披露漏洞">信息披露漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/业务逻辑漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/业务逻辑漏洞">业务逻辑漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/客户端/csrf漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/客户端/csrf漏洞">CSRF漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/高一做的/php反序列化" class="internal internal-link" data-slug="网络安全/web-漏洞/高一做的/php反序列化">Php反序列化</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/rce远程命令、代码执行漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/rce远程命令、代码执行漏洞">Rce远程命令、代码执行漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/sql漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/sql漏洞">SQL漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/ssrf" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/ssrf">Ssrf</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/客户端/xss漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/客户端/xss漏洞">Xss漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/高一做的/xxe漏洞高一" class="internal internal-link" data-slug="网络安全/web-漏洞/高一做的/xxe漏洞高一">Xxe漏洞高一</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/访问控制" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/访问控制">访问控制</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p><a href="../网络安全/web-漏洞/服务端/信息披露漏洞" class="internal internal-link" data-slug="网络安全/web-漏洞/服务端/信息披露漏洞">信息披露漏洞</a></p>
+</li>
+<li><span class="list-bullet"></span>
+<p>检查配置错误（如默认凭证、弱密码、不安全的权限设置）。</p>
+</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段五渗透攻击" data-heading="阶段五：渗透攻击"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段五：<a href="../网络安全/内网渗透/" class="internal internal-link alias" data-slug="网络安全/内网渗透/index">渗透攻击</a></strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段五渗透攻击" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>利用已确认的漏洞，获取对系统的初始访问权限。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>漏洞利用</strong>：使用公开的<a href="../关键词/exp" class="internal internal-link" data-slug="关键词/exp">EXP</a>或自己编写利用代码。工具如 Metasploit, Sqlmap 等。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>目标</strong>：获取一个“立足点”，例如：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>一个Web <a href="../关键词/shell" class="internal internal-link" data-slug="关键词/shell">Shell</a>（Web应用漏洞）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>一个<a href="../关键词/reverse" class="internal internal-link alias" data-slug="关键词/reverse">反向Shell</a>（服务漏洞利用）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>一组有效的用户凭证（如通过爆破、嗅探获得）</p>
+</li>
+</ul>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段六后渗透攻击与横向移动" data-heading="阶段六：后渗透攻击与横向移动"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段六：后渗透攻击与横向移动</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段六后渗透攻击与横向移动" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>这是模拟高级持续性威胁的关键。目标是从最初的立足点扩大战果。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong><a href="../网络安全/内网渗透/权限提升" class="internal internal-link" data-slug="网络安全/内网渗透/权限提升">权限提升</a></strong>：从普通用户权限提升到管理员/系统权限（<a href="../网络安全/操作系统/linux" class="internal internal-link" data-slug="网络安全/操作系统/linux">Linux</a>提权、<a href="../网络安全/操作系统/windows" class="internal internal-link" data-slug="网络安全/操作系统/windows">Windows</a>提权）。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>信息收集</strong>：在系统内部收集更多信息，如：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>网络拓扑（ipconfig/ifconfig, arp -a, route print）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>其他主机信息（ping, nbtscan）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>敏感数据（密码文件、数据库、配置文件）</p>
+</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>横向移动</strong>：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>使用凭据（如哈希传递、票据传递）跳转到网络内的其他机器。</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>利用内部系统漏洞进行扩散。</p>
+</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>持久化</strong>：在系统内植入后门、创建计划任务、添加账户等，以维持长期访问权限。</p>
+</li>
+</ul></div>
+<div class="el-h2"><h2 id="阶段七报告与交付" data-heading="阶段七：报告与交付"><span class="heading-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>阶段七：报告与交付</strong><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover href="#阶段七报告与交付" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></div>
+<div class="el-p"><p>这是产出价值的核心，报告质量直接决定渗透测试的成败。</p></div>
+<div class="el-ul"><ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p><strong>执行摘要</strong>：用非技术语言向管理层汇报，说明风险等级、业务影响和总体建议。</p>
+</li>
+<li><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>技术细节</strong>：向技术人员提供详细步骤：</p>
+<ul class="has-list-bullet">
+<li><span class="list-bullet"></span>
+<p>发现的每个漏洞（附截图、流量包、命令）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>漏洞的风险等级（CVSS评分）</p>
+</li>
+<li><span class="list-bullet"></span>
+<p>漏洞的利用难度和影响</p>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>清晰的修复建议</strong>（具体操作步骤、补丁链接、安全配置）</p>
+</li>
+</ul>
+</li>
+<li><span class="list-bullet"></span>
+<p><strong>复测</strong>：在客户修复漏洞后，进行验证性复测，确保漏洞已被正确修复。</p>
+</li>
+</ul></div></div></article><hr/><div class="page-footer"></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-list-0" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul class="toc-content overflow" id="toc-list-0"><li class="depth-0"><a href="#渗透测试流程" data-for="渗透测试流程">渗透测试流程</a></li><li class="depth-1"><a href="#阶段一前期交互与授权" data-for="阶段一前期交互与授权">阶段一：前期交互与授权</a></li><li class="depth-1"><a href="#阶段二情报搜集" data-for="阶段二情报搜集">阶段二：情报搜集</a></li><li class="depth-1"><a href="#阶段三威胁建模" data-for="阶段三威胁建模">阶段三：威胁建模</a></li><li class="depth-1"><a href="#阶段四漏洞分析" data-for="阶段四漏洞分析">阶段四：漏洞分析</a></li><li class="depth-1"><a href="#阶段五渗透攻击" data-for="阶段五渗透攻击">阶段五：渗透攻击</a></li><li class="depth-1"><a href="#阶段六后渗透攻击与横向移动" data-for="阶段六后渗透攻击与横向移动">阶段六：后渗透攻击与横向移动</a></li><li class="depth-1"><a href="#阶段七报告与交付" data-for="阶段七报告与交付">阶段七：报告与交付</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>反向链接</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../网络安全/web-漏洞/web漏洞总结与排查场景" class="internal">Web漏洞总结与排查场景</a></li><li><a href="../网络安全/网络安全简介" class="internal">网络安全简介</a></li><li class="overflow-end"></li></ul></div></aside><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.6.0</a> © 2026</p><ul><li><a href="https://github.com/MAKA-baka-666/maka-notes">GitHub</a></li></ul></footer></div></div></body><script src="../static/resource-after-99a5ae88.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-36164d6f.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-292d7cba.js" type="module" data-persist="true"></script><script src="../static/resource-after-03c60ed7.js" type="application/javascript" data-persist="true"></script><script src="../postscript-9ade743e.js" type="module" data-persist="true"></script></html>
